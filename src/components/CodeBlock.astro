@@ -1,0 +1,102 @@
+---
+interface Props {
+  code: string;
+  filename?: string;
+}
+
+const { code, filename = '~/hatch' } = Astro.props;
+
+function highlightYaml(source: string): string {
+  return source.split('\n').map(line => {
+    if (line.trim().startsWith('#')) return `<span class="cm">${esc(line)}</span>`;
+    const kv = line.match(/^(\s*)([\w-]+)(\s*:\s*)(.*)/);
+    if (kv) {
+      const [, indent, key, sep, val] = kv;
+      let v = esc(val);
+      if (val.startsWith('"') && val.endsWith('"')) v = `<span class="str">${esc(val)}</span>`;
+      const ci = val.indexOf('#');
+      if (ci > -1 && !val.startsWith('"'))
+        v = `${esc(val.substring(0, ci))}<span class="cm">${esc(val.substring(ci))}</span>`;
+      return `${esc(indent)}<span class="key">${esc(key)}</span>${esc(sep)}${v}`;
+    }
+    const li = line.match(/^(\s*)(- )(.*)/);
+    if (li) {
+      const [, indent, dash, rest] = li;
+      const rkv = rest.match(/([\w-]+)(\s*:\s*)(.*)/);
+      if (rkv) {
+        const [, k, s, val] = rkv;
+        let v = esc(val);
+        if (val.startsWith('"') && val.endsWith('"')) v = `<span class="str">${esc(val)}</span>`;
+        const ci = val.indexOf('#');
+        if (ci > -1 && !val.startsWith('"'))
+          v = `${esc(val.substring(0, ci))}<span class="cm">${esc(val.substring(ci))}</span>`;
+        return `${esc(indent)}${esc(dash)}<span class="key">${esc(k)}</span>${esc(s)}${v}`;
+      }
+    }
+    return esc(line);
+  }).join('\n');
+}
+
+function esc(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+const highlighted = highlightYaml(code);
+---
+
+<div class="terminal-outer">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="terminal-path">{filename}</span>
+    </div>
+    <pre class="terminal-code"><code set:html={highlighted} /></pre>
+  </div>
+</div>
+
+<style>
+  .terminal-outer {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .terminal {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .terminal-path {
+    font-family: var(--font-code);
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+  .terminal-code {
+    padding: 4px 16px 16px;
+    font-family: var(--font-code);
+    font-size: 12px;
+    line-height: 1.75;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  code { font-family: inherit; }
+  :global(.cm) { color: var(--muted); }
+  :global(.key) { opacity: 0.65; }
+  :global(.str) { opacity: 0.85; }
+</style>

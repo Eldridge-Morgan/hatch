@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Book a call — Hatch" description="Tell us about your agent. We'll figure out if Hatch is the right fit.">
+  <Nav />
+  <main class="main">
+    <section class="hero">
+      <h1>Book a <em>discovery</em> call.</h1>
+      <p class="body">Tell us about your agent. We'll figure out if Hatch is the right fit.</p>
+    </section>
+
+    <section class="form-section">
+      <form action="/api/contact" method="POST" class="form">
+        <label class="field">
+          <span>Company name</span>
+          <input type="text" name="company" required />
+        </label>
+        <label class="field">
+          <span>Your role</span>
+          <input type="text" name="role" required />
+        </label>
+        <label class="field">
+          <span>Agent description</span>
+          <textarea name="description" rows="4" required></textarea>
+        </label>
+        <label class="field">
+          <span>Which industry?</span>
+          <select name="industry" required>
+            <option value="" disabled selected>Select an industry</option>
+            <option value="fintech">Fintech & Digital Lending</option>
+            <option value="healthtech">Healthtech & Digital Health</option>
+            <option value="insurtech">Insurtech</option>
+            <option value="logistics">Logistics & Supply Chain</option>
+            <option value="saas">B2B SaaS & Dev Platforms</option>
+            <option value="legaltech">Legal Tech & Compliance</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-primary">send &rarr;</button>
+      </form>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .hero {
+    padding: 72px 0 32px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 700;
+    color: #2563eb;
+  }
+  .body {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .form-section {
+    padding-bottom: 80px;
+  }
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  input, textarea, select {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: #2563eb;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23737373' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+    align-self: flex-start;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+</style>

@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import IndustryRow from '../../components/IndustryRow.astro';
+import { industries } from '../../data/industries';
+---
+
+<Layout title="Industries — Hatch" description="Hatch is built for engineering and ops teams across six sectors where AI agents are being built but not yet running in production.">
+  <Nav />
+  <main class="main">
+    <section class="hero">
+      <h1>Built for teams that already<br />have the <em>agent.</em></h1>
+      <p class="body">
+        Six sectors where AI agents are being built today but stuck
+        between staging and production. Not the model — the infra.
+      </p>
+    </section>
+    <section class="list">
+      {industries.map(ind => (
+        <IndustryRow
+          number={ind.number}
+          name={ind.name}
+          tags={ind.tags}
+          slug={ind.slug}
+          description={ind.description}
+          expanded={true}
+        />
+      ))}
+    </section>
+    <section class="cta">
+      <h2 class="headline">Have an agent stuck in <em>staging?</em></h2>
+      <p class="body">Tell us about it. We'll figure out if Hatch is the right fit.</p>
+      <a href="https://cal.com/em-discovery/hatch-discovery-call" target="_blank" rel="noopener" class="btn-primary">book a discovery call &rarr;</a>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .hero {
+    padding: 72px 0 48px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 700;
+    color: #2563eb;
+  }
+  .body {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .list {
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cta {
+    padding: 56px 0;
+  }
+  .headline {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .headline em {
+    font-style: italic;
+    font-weight: 700;
+  }
+  .cta .body {
+    margin-bottom: 24px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+</style>

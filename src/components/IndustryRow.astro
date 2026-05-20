@@ -1,0 +1,87 @@
+---
+interface Props {
+  number: string;
+  name: string;
+  tags: string;
+  slug: string;
+  description?: string;
+  expanded?: boolean;
+}
+
+const { number, name, tags, slug, description, expanded = false } = Astro.props;
+---
+
+<a href={`/industries/${slug}`} class="row">
+  <span class="num">{number}</span>
+  <div class="content">
+    <div class="top">
+      <span class="name">{name}</span>
+      <span class="tags">{tags}</span>
+      <span class="arrow">&rarr;</span>
+    </div>
+    {expanded && description && <p class="desc">{description}</p>}
+  </div>
+</a>
+
+<style>
+  .row {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+    text-decoration: none;
+  }
+  .row:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .row:hover {
+    background: var(--surface);
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 2px;
+    flex-shrink: 0;
+    width: 24px;
+  }
+  .content {
+    flex: 1;
+    min-width: 0;
+  }
+  .top {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .name {
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--font-mono);
+  }
+  .tags {
+    font-size: 12px;
+    color: var(--muted);
+    flex: 1;
+  }
+  .arrow {
+    font-size: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 540px) {
+    .tags { display: none; }
+  }
+</style>

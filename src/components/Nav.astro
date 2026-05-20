@@ -1,0 +1,76 @@
+---
+
+---
+
+<header class="header" id="header">
+  <nav class="nav">
+    <a href="/" class="logo">hatch</a>
+    <div class="links">
+      <a href="/industries">industries</a>
+      <a href="#">docs</a>
+      <a href="#">pricing</a>
+      <a href="https://cal.com/em-discovery/hatch-discovery-call" target="_blank" rel="noopener" class="cta">book a call &rarr;</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const h = document.getElementById('header');
+  if (h) window.addEventListener('scroll', () => {
+    h.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .header.scrolled {
+    border-bottom-color: var(--border);
+  }
+  .nav {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .links a {
+    font-size: 14px;
+    color: var(--text);
+    opacity: 0.75;
+    transition: opacity 0.15s;
+  }
+  .links a:hover {
+    opacity: 1;
+  }
+  .cta {
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .cta:hover {
+    border-color: var(--muted);
+  }
+
+  @media (max-width: 540px) {
+    .links a:not(.cta) { display: none; }
+    .links { gap: 0; }
+  }
+</style>

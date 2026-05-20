@@ -1,0 +1,51 @@
+---
+import { faqItems } from '../data/industries';
+---
+
+<div class="faq">
+  {faqItems.map((item) => (
+    <details class="item">
+      <summary>{item.question}</summary>
+      <p>{item.answer}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .item {
+    border-bottom: 1px solid var(--border);
+  }
+  .item:first-child {
+    border-top: 1px solid var(--border);
+  }
+  summary {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 16px 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+';
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  details[open] summary::after {
+    content: '\2212';
+  }
+  p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    padding-bottom: 16px;
+    max-width: 520px;
+  }
+</style>

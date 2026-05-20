@@ -1,0 +1,231 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { industries } from '../../data/industries';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return industries.map(ind => ({
+    params: { slug: ind.slug },
+    props: { industry: ind },
+  }));
+};
+
+const { industry } = Astro.props;
+---
+
+<Layout title={`${industry.name} — Hatch`} description={industry.metaDescription}>
+  <Nav />
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="s hero">
+      <nav class="crumb">
+        <a href="/industries">industries</a>
+        <span>/</span>
+        <span>{industry.name.toLowerCase()}</span>
+      </nav>
+      <h1>{industry.tagline}</h1>
+      <p class="body">{industry.heroSubtitle}</p>
+    </section>
+
+    <!-- Problem -->
+    <section class="s">
+      <h2 class="headline">The <em>problem.</em></h2>
+      {industry.problem.map(p => <p class="body">{p}</p>)}
+    </section>
+
+    <!-- What Hatch handles -->
+    <section class="s">
+      <h2 class="headline">What Hatch <em>handles.</em></h2>
+      <div class="handles">
+        {industry.whatHatchHandles.map(item => {
+          const [bold, ...rest] = item.split(' — ');
+          return (
+            <div class="handle-row">
+              <span class="handle-title">{bold}</span>
+              {rest.length > 0 && <span class="handle-desc"> — {rest.join(' — ')}</span>}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="s">
+      <h2 class="headline">Agents that run on <em>Hatch.</em></h2>
+      {industry.useCases.map(uc => (
+        <div class="usecase">
+          <h3 class="uc-name">{uc.agent}</h3>
+          <p class="body">{uc.description}</p>
+          <p class="uc-scale">{uc.scale}</p>
+        </div>
+      ))}
+    </section>
+
+    <!-- PoC -->
+    <section class="s">
+      <h2 class="headline">The 2-week <em>PoC.</em></h2>
+      <p class="body">{industry.pocOutcome}</p>
+      <div class="metrics">
+        {industry.pocMetrics.map(m => (
+          <div class="metric">
+            <span class="metric-check">&#10003;</span>
+            <span>{m}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Why now -->
+    <section class="s">
+      <h2 class="headline">Why <em>now.</em></h2>
+      <p class="body">{industry.whyNow}</p>
+    </section>
+
+    <!-- CTA -->
+    <section class="s cta">
+      <h2 class="headline">Have an agent stuck in <em>staging?</em></h2>
+      <p class="body">
+        Tell us what it does and where it's stuck. We'll scope a 2-week PoC
+        and show you what production looks like.
+      </p>
+      <a href="https://cal.com/em-discovery/hatch-discovery-call" target="_blank" rel="noopener" class="btn-primary">book a call &rarr;</a>
+    </section>
+
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .main {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .s {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .headline {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .headline em {
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .body {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .body + .body {
+    margin-top: 14px;
+  }
+
+  /* Hero */
+  .hero { padding-top: 72px; }
+  .crumb {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    gap: 8px;
+  }
+  .crumb a { color: #2563eb; }
+  .crumb a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  /* What Hatch handles */
+  .handles {
+    margin-top: 8px;
+  }
+  .handle-row {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .handle-row:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .handle-title {
+    font-weight: 600;
+  }
+  .handle-desc {
+    color: var(--muted);
+  }
+
+  /* Use cases */
+  .usecase {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .usecase:first-of-type {
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+  .uc-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .uc-scale {
+    font-size: 13px;
+    color: #2563eb;
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* Metrics */
+  .metrics {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .metric {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .metric-check {
+    color: #2563eb;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* CTA */
+  .cta { border-bottom: none; padding: 64px 0; }
+  .cta .body { margin-bottom: 24px; }
+  .btn-primary {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+
+  @media (max-width: 540px) {
+    h1 { font-size: 22px; }
+    .headline { font-size: 22px; }
+  }
+</style>

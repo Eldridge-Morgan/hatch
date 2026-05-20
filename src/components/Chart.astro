@@ -1,0 +1,135 @@
+---
+const breakdown = [
+  { label: 'Retry / failure handling', pct: 24.0, color: '#2563eb' },
+  { label: 'Observability / logging',  pct: 18.0, color: '#3b82f6' },
+  { label: 'Scaling infrastructure',   pct: 16.0, color: '#1e3a5f' },
+  { label: 'Approval workflows',       pct: 14.0, color: '#60a5fa' },
+  { label: 'Compliance / audit',       pct: 12.0, color: '#93c5fd' },
+  { label: 'Actual agent logic',       pct: 16.0, color: '#d1d5db' },
+];
+---
+
+<div class="block">
+  <h3 class="headline">Where teams <em>actually</em> spend time<br />on agent projects.</h3>
+
+  <div class="bar-wrap">
+    <div class="bar-stack">
+      {breakdown.map(b => (
+        <div
+          class="seg"
+          style={`flex: ${b.pct}; background: ${b.color};`}
+          title={`${b.label}: ${b.pct}%`}
+        />
+      ))}
+    </div>
+
+    <div class="annotations">
+      <span class="ann ann-left">&uarr; Hatch handles this</span>
+      <span class="ann ann-right">&uarr; this is yours</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    {breakdown.map(b => (
+      <div class="legend-row">
+        <span class="dot" style={`background: ${b.color};`} />
+        <span class="legend-text">{b.label}</span>
+        <span class="legend-val">{b.pct}%</span>
+      </div>
+    ))}
+  </div>
+
+  <p class="note">84% of the work has nothing to do with the agent itself. Hatch handles all of it.</p>
+</div>
+
+<style>
+  .headline {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .headline em {
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .bar-wrap {
+    margin-bottom: 8px;
+  }
+
+  .bar-stack {
+    display: flex;
+    height: 36px;
+    border-radius: 6px;
+    overflow: hidden;
+    gap: 3px;
+  }
+  .seg {
+    min-width: 0;
+    transition: opacity 0.15s;
+    border-radius: 2px;
+  }
+  .seg:first-child { border-radius: 6px 2px 2px 6px; }
+  .seg:last-child { border-radius: 2px 6px 6px 2px; }
+  .seg:hover { opacity: 0.7; }
+
+  /* Annotations */
+  .annotations {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 0 4px;
+  }
+  .ann {
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 500;
+  }
+  .ann-left {
+    color: #2563eb;
+  }
+  .ann-right {
+    color: var(--muted);
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 40px;
+    margin-top: 20px;
+  }
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .legend-text {
+    flex: 1;
+  }
+  .legend-val {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 540px) {
+    .headline { font-size: 22px; }
+    .legend { grid-template-columns: 1fr; }
+    .doodle { display: none; }
+  }
+</style>
