@@ -9,6 +9,18 @@ import { industries } from '../data/industries';
 ---
 
 <Layout title="Hatch — Production runtime for AI agents">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Hatch",
+      "applicationCategory": "DeveloperApplication",
+      "description": "A Kubernetes-native runtime that takes AI agents from demo to production. Retry, resume, approval gates, audit trails, autoscaling.",
+      "operatingSystem": "Kubernetes",
+      "author": { "@type": "Organization", "name": "Eldridge Morgan", "url": "https://eldridgemorgan.com" },
+      "offers": { "@type": "Offer", "description": "Custom per engagement, starting with a 2-week PoC" }
+    })} />
+  </Fragment>
   <Nav />
 
   <main class="main">
