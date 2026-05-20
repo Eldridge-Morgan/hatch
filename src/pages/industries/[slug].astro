@@ -71,7 +71,7 @@ const { industry } = Astro.props;
       <div class="metrics">
         {industry.pocMetrics.map(m => (
           <div class="metric">
-            <span class="metric-check">&#10003;</span>
+            <svg class="metric-check" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             <span>{m}</span>
           </div>
         ))}
@@ -204,9 +204,10 @@ const { industry } = Astro.props;
     font-size: 15px;
   }
   .metric-check {
-    color: #2563eb;
-    font-weight: 700;
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
+    margin-top: 2px;
   }
 
   /* CTA */
